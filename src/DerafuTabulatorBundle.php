@@ -20,7 +20,7 @@ use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
 /**
  * Registers the request and response adapters for Tabulator collections.
  */
-final class TabulatorBundle extends AbstractBundle
+final class DerafuTabulatorBundle extends AbstractBundle
 {
     protected string $extensionAlias = 'derafu_tabulator';
 

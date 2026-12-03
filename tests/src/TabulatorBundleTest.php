@@ -12,10 +12,10 @@ declare(strict_types=1);
 
 namespace Derafu\TestsTabulatorBundle;
 
+use Derafu\TabulatorBundle\DerafuTabulatorBundle;
 use Derafu\TabulatorBundle\EventSubscriber\TabulatorQueryStringSubscriber;
 use Derafu\TabulatorBundle\Serializer\TabulatorEncoder;
 use Derafu\TabulatorBundle\Serializer\TabulatorNormalizer;
-use Derafu\TabulatorBundle\TabulatorBundle;
 use Derafu\TestsTabulatorBundle\Fixture\Entity\Product;
 use Derafu\TestsTabulatorBundle\Fixture\Kernel;
 use Doctrine\ORM\EntityManagerInterface;
@@ -25,8 +25,9 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Twig\Environment;
 
-#[CoversClass(TabulatorBundle::class)]
+#[CoversClass(DerafuTabulatorBundle::class)]
 #[CoversClass(TabulatorQueryStringSubscriber::class)]
 #[CoversClass(TabulatorEncoder::class)]
 #[CoversClass(TabulatorNormalizer::class)]
@@ -117,6 +118,29 @@ final class TabulatorBundleTest extends TestCase
         $response = $this->request(['sort' => [['field' => 'price', 'dir' => 'invalid']]]);
 
         self::assertSame(400, $response->getStatusCode(), (string) $response->getContent());
+    }
+
+    public function testTheFilterModalIsRenderedFromTheNamespaceOfTheBundle(): void
+    {
+        $directory = sys_get_temp_dir() . '/derafu-tabulator-twig-' . bin2hex(random_bytes(8));
+        $kernel = new Kernel($directory, withTwig: true);
+        $filesystem = new Filesystem();
+
+        try {
+            $filesystem->dumpFile($directory . '/importmap.php', "<?php\n\nreturn [];\n");
+            $kernel->boot();
+            $twig = $kernel->getContainer()->get('test.twig');
+            self::assertInstanceOf(Environment::class, $twig);
+
+            $html = $twig->render('@DerafuTabulator/filter-modal.html.twig', ['modal_id' => 'first-filters']);
+
+            self::assertStringContainsString('id="first-filters"', $html);
+            self::assertStringContainsString('data-tabulator-filter-modal', $html);
+            self::assertFalse($twig->getLoader()->exists('@Tabulator/filter-modal.html.twig'));
+        } finally {
+            $kernel->shutdown();
+            $filesystem->remove($directory);
+        }
     }
 
     /** @param array<string, mixed> $query */

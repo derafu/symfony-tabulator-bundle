@@ -13,9 +13,9 @@ declare(strict_types=1);
 namespace Derafu\TestsTabulatorBundle\Fixture;
 
 use ApiPlatform\Symfony\Bundle\ApiPlatformBundle;
-use Derafu\QueryBundle\QueryBundle;
+use Derafu\QueryBundle\DerafuQueryBundle;
+use Derafu\TabulatorBundle\DerafuTabulatorBundle;
 use Derafu\TabulatorBundle\Serializer\TabulatorEncoder;
-use Derafu\TabulatorBundle\TabulatorBundle;
 use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Bundle\TwigBundle\TwigBundle;
@@ -39,8 +39,8 @@ final class Kernel extends BaseKernel
         yield new FrameworkBundle();
         yield new DoctrineBundle();
         yield new ApiPlatformBundle();
-        yield new QueryBundle();
-        yield new TabulatorBundle();
+        yield new DerafuQueryBundle();
+        yield new DerafuTabulatorBundle();
         if ($this->withTwig) {
             yield new TwigBundle();
         }

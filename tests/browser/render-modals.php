@@ -52,8 +52,8 @@ try {
     }
 
     echo json_encode([
-        'first' => $twig->render('@Tabulator/filter-modal.html.twig', ['modal_id' => 'first-filters']),
-        'second' => $twig->render('@Tabulator/filter-modal.html.twig', ['modal_id' => 'second-filters']),
+        'first' => $twig->render('@DerafuTabulator/filter-modal.html.twig', ['modal_id' => 'first-filters']),
+        'second' => $twig->render('@DerafuTabulator/filter-modal.html.twig', ['modal_id' => 'second-filters']),
         'modules' => $modules,
         'importMap' => $importMap->render([]),
     ], JSON_THROW_ON_ERROR);
