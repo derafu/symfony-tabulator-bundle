@@ -58,6 +58,18 @@ final class TabulatorQueryStringSubscriberTest extends TestCase
         self::assertSame(['price' => $parameter], $request->attributes->get('_api_query_parameters'));
     }
 
+    public function testTheSortGoesToTheCollectionFiltersAndToTheQueryParametersInItsOrder(): void
+    {
+        $request = $this->dispatch(['sort' => [
+            ['field' => 'price', 'dir' => 'desc'],
+            ['field' => 'id', 'dir' => 'asc'],
+        ]]);
+
+        $order = ['order' => ['price' => 'desc', 'id' => 'asc']];
+        self::assertSame($order, $request->attributes->get('_api_filters'));
+        self::assertSame($order, $request->attributes->get('_api_query_parameters'), 'What an order[:property] parameter reads.');
+    }
+
     public function testSizeTakesPrecedenceAndEmptyFiltersDoNotBecomeQueryParameters(): void
     {
         $request = $this->dispatch([

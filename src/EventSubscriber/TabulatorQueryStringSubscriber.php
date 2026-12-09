@@ -25,7 +25,9 @@ use Symfony\Component\HttpKernel\KernelEvents;
  *
  * Runs before API Platform's providers. ReadProvider consumes _api_filters for
  * pagination and collection filters. ParameterProvider consumes
- * _api_query_parameters for declared QueryParameter objects.
+ * _api_query_parameters for declared QueryParameter objects: the sort goes there
+ * as `order[field]` (what an `order[:property]` parameter reads) and the filters
+ * in the format of SmartFilter.
  */
 final class TabulatorQueryStringSubscriber implements EventSubscriberInterface
 {
@@ -73,7 +75,8 @@ final class TabulatorQueryStringSubscriber implements EventSubscriberInterface
             $filters['itemsPerPage'] = $query['itemsPerPage'];
         }
 
-        foreach ($this->parseSort($reader) as $sort) {
+        $sorts = $this->parseSort($reader);
+        foreach ($sorts as $sort) {
             $filters['order'][$sort['field']] = $sort['dir'];
         }
 
@@ -93,6 +96,9 @@ final class TabulatorQueryStringSubscriber implements EventSubscriberInterface
         $request->attributes->set('_api_filters', $filters);
 
         $queryParameters = [];
+        foreach ($sorts as $sort) {
+            $queryParameters['order'][$sort['field']] = $sort['dir'];
+        }
         foreach ($tabulatorFilters as $filter) {
             if ($filter['value'] === '') {
                 continue;

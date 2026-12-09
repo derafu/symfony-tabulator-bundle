@@ -28,7 +28,8 @@
         <env name="DOCTRINE_DEPRECATIONS" value="trigger" />
         <server name="DOCTRINE_DEPRECATIONS" value="trigger" />
     </php>
-    <source>
+    <!-- Doctrine silences its deprecations with @: they are counted anyway. -->
+    <source ignoreSuppressionOfDeprecations="true">
         <include>
             <directory suffix=".php">src</directory>
         </include>

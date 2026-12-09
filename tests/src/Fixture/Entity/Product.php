@@ -12,14 +12,12 @@ declare(strict_types=1);
 
 namespace Derafu\TestsTabulatorBundle\Fixture\Entity;
 
-use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
-use ApiPlatform\Doctrine\Orm\Filter\RangeFilter;
-use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\QueryParameter;
 use Derafu\Query\Bridge\ApiPlatform\SmartFilter;
+use Derafu\Query\Bridge\ApiPlatform\SortFilter;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -34,8 +32,8 @@ use Symfony\Component\Serializer\Attribute\Groups;
     paginationItemsPerPage: 2,
     paginationClientItemsPerPage: true,
 )]
-#[ApiFilter(OrderFilter::class, properties: ['id', 'price'])]
-#[ApiFilter(RangeFilter::class, properties: ['price'])]
+#[QueryParameter(key: 'order', filter: new SortFilter(), properties: ['id', 'price'])]
+#[QueryParameter(key: 'price', property: 'price', filter: SmartFilter::class)]
 #[QueryParameter(key: 'stock', property: 'stock', filter: SmartFilter::class)]
 #[QueryParameter(key: '__derafu_smart_filter', property: '__derafu_smart_filter', filter: SmartFilter::class)]
 class Product

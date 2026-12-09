@@ -63,7 +63,7 @@ final class Kernel extends BaseKernel
 
             $container->loadFromExtension('doctrine', [
                 'dbal' => ['driver' => 'pdo_sqlite', 'memory' => true],
-                'orm' => ['mappings' => ['TabulatorFixture' => [
+                'orm' => ['use_schema_editor_api' => true, 'mappings' => ['TabulatorFixture' => [
                     'type' => 'attribute',
                     'dir' => __DIR__ . '/Entity',
                     'prefix' => 'Derafu\\TestsTabulatorBundle\\Fixture\\Entity',
